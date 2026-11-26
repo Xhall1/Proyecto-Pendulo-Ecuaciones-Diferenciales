@@ -19,6 +19,8 @@ La dirección habitual es <http://127.0.0.1:3000>. Para usar otro puerto, ejecut
 
 Para generar una versión optimizada, ejecuta `npm run build` y luego `npm start`.
 
+En Vercel, importa la raíz del repositorio con el preset **Next.js**. La función de Python en `api/pendulo.py` atiende `/api/pendulo` en el despliegue.
+
 ## Usar durante la exposición
 
 1. En **Simulación**, elige 10° para ver que los movimientos casi coinciden. Cambia a 90° y pulsa reproducir para observar el desfase. El control de tiempo permite detenerse en un instante concreto.
@@ -33,7 +35,7 @@ Para generar una versión optimizada, ejecuta `npm run build` y luego `npm start
 - La solución analítica lineal es θ(t) = θ₀ cos(√(g/L) · t). Su período T₀ es aproximadamente 2,0061 s para cualquier amplitud distinta de cero.
 - El período no lineal se estima interpolando el instante en que la velocidad cruza de positiva a no positiva después de volver al extremo inicial. El error porcentual es 100 × |T − T₀| / T, con T igual al período no lineal. Esta convención reproduce los porcentajes de referencia de la guía.
 - El umbral se estima por bisección en el intervalo entre dos grados enteros consecutivos que encierran el 1 % de error.
-- La API de Next.js en `app/api/pendulo/route.js` llama a `app.py`, que devuelve los datos de Python en JSON. La interfaz está en `app/laboratorio.js` y las gráficas en `app/graficas.js`.
+- En local, Next.js envía `/api/pendulo` a `app/api/pendulo-local/route.js`, que ejecuta `app.py`. La función de Vercel y `app.py` usan el mismo modelo de `pendulo.py`. La interfaz está en `app/laboratorio.js` y las gráficas en `app/graficas.js`.
 
 ## Uso de IA
 
