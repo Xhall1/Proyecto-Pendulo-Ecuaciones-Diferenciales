@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { animate, useMotionValue, useMotionValueEvent, useTransform } from "motion/react";
 import { Download, Pause, Play, RotateCcw } from "lucide-react";
+import Aplicaciones from "./aplicaciones";
 import { descargar, GraficaAngulo, GraficaError, numero } from "./graficas";
 import ModoExposicion from "./exposicion";
 import { anguloEn, Escena2D, Escena3D } from "./vistas-pendulo";
@@ -13,6 +14,7 @@ const secciones = [
   { id: "simulacion", titulo: "Simulación" },
   { id: "resultados", titulo: "Resultados" },
   { id: "modelo", titulo: "Modelo" },
+  { id: "aplicaciones", titulo: "Aplicaciones" },
 ];
 
 function Medicion({ simulacion }) {
@@ -91,6 +93,19 @@ export default function Laboratorio() {
     setReproduciendo(false);
   }, []);
 
+  useEffect(() => {
+    function leerSeccion() {
+      const id = window.location.hash.slice(1) || "simulacion";
+      if (secciones.some(seccion => seccion.id === id)) {
+        parar();
+        setVista(id);
+      }
+    }
+    leerSeccion();
+    window.addEventListener("hashchange", leerSeccion);
+    return () => window.removeEventListener("hashchange", leerSeccion);
+  }, [parar]);
+
   const reproducir = useCallback((ritmo) => {
     if (reloj.get() >= duracion) reloj.set(0);
     setReproduciendo(true);
@@ -121,8 +136,10 @@ export default function Laboratorio() {
   }
 
   function elegirVista(id) {
-    if (id !== vista) parar();
+    if (id === vista) return;
+    parar();
     setVista(id);
+    window.history.replaceState(null, "", "#" + id);
   }
 
   function navegarTeclado(evento, indice) {
@@ -150,7 +167,7 @@ export default function Laboratorio() {
   }
 
   return (
-      <main className="page-width">
+      <main className={vista === "aplicaciones" ? "page-width is-aplicaciones" : "page-width"}>
         <header className="intro">
           <p className="discipline">Ecuaciones diferenciales <span>·</span> Proyecto 5</p>
           <h1>Laboratorio del péndulo</h1>
@@ -261,6 +278,10 @@ export default function Laboratorio() {
               <p>La expansión sen θ = θ − θ³/6 + … explica por qué el modelo lineal se acerca a la realidad cerca de cero.</p>
               <p>Si aumenta la amplitud, el período aumenta. Un reloj calibrado para ángulos pequeños se atrasa.</p>
             </article>
+        </section>
+
+        <section id="aplicaciones" role="tabpanel" aria-labelledby="tab-aplicaciones" hidden={vista !== "aplicaciones"}>
+          {vista === "aplicaciones" && <Aplicaciones />}
         </section>
       </main>
   );

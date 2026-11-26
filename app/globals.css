@@ -222,8 +222,8 @@ tbody tr.current { background: #f1f4fa; }
   .page-width { width: calc(100% - 24px); }
   .intro { padding: 27px 0 17px; }
   .intro > p:last-of-type { font-size: .91rem; }
-  .tabs { margin-top: 16px; }
-  .tabs button { min-width: 83px; padding-inline: 8px; }
+  .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 445px); margin: 16px auto 0; }
+  .tabs button { min-width: 0; padding-inline: 4px; font-size: clamp(.76rem, 3.4vw, .88rem); }
   .stage, .panel { padding-inline: 12px; }
   .angle-control { grid-template-columns: 1fr; gap: 7px; padding: 10px 0; }
   .presets button { flex: 1; }

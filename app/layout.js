@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./aplicaciones.css";
 
 export const metadata = {
   title: "El péndulo · Laboratorio de EDO",

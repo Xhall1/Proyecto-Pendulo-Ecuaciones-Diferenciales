@@ -25,6 +25,7 @@ Para generar una versión optimizada, ejecuta `npm run build` y luego `npm start
 2. En **Ángulo en el tiempo**, pulsa **Reproducir** para ver cómo se iluminan las curvas junto con los péndulos. Los marcadores y las lecturas muestran el ángulo de cada modelo en el instante actual. Puedes seleccionar un punto de la gráfica para saltar a ese instante. La línea discontinua sobre la gris muestra la coincidencia entre RK4 y la solución exacta, y debajo de la gráfica figura su diferencia máxima.
 3. En **Resultados**, activa la ampliación para ver el cruce del 1 % cerca de 22,93°. El CSV incluye las mediciones de 1° a 170° y cada gráfica tiene un botón **PNG**.
 4. En **Modelo**, consulta las ecuaciones y el método de medición.
+5. En **Aplicaciones**, compara las dos maniobras de grúa y los columpios con cuerdas de distinta longitud. Cambia la longitud para ver cómo afecta al período. Gira la cámara, usa **De frente** o amplía la escena para proyectarla. La vista 2D es una alternativa cuando el navegador no dispone de WebGL. Puedes abrir esta pestaña directamente agregando `#aplicaciones` a la dirección del simulador.
 
 ## Cómo funciona
 

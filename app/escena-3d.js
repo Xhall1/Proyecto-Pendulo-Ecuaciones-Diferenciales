@@ -1,11 +1,12 @@
 "use client";
 
-import { Component, memo, useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useMotionValueEvent } from "motion/react";
 import { DoubleSide, MathUtils } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Box, RotateCcw } from "lucide-react";
+import LimiteWebGL from "./limite-webgl";
 
 const pivote = 1.57;
 const largo = 1.02;
@@ -116,24 +117,12 @@ function NoDisponible({ volver }) {
   </div>;
 }
 
-class LimiteWebGL extends Component {
-  state = { error: false };
-
-  static getDerivedStateFromError() {
-    return { error: true };
-  }
-
-  render() {
-    return this.state.error ? <NoDisponible volver={this.props.volver} /> : this.props.children;
-  }
-}
-
 export default memo(function Escena3D({ lineal, real, volver }) {
   const [vista, setVista] = useState({ frontal: false });
 
   return (
     <div className="three-stage" role="group" aria-label="Comparación tridimensional">
-      <LimiteWebGL volver={volver}>
+      <LimiteWebGL alternativa={<NoDisponible volver={volver} />}>
         <div className="three-viewport">
           <Canvas frameloop="demand" shadows dpr={[1, 1.65]} flat
             camera={camaraInicial}

@@ -1,0 +1,194 @@
+.page-width.is-aplicaciones { width: min(1160px, calc(100% - 40px)); }
+.app-examples { display: grid; gap: 12px; min-width: 0; }
+.app-example-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  justify-self: center;
+  width: min(100%, 350px);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 11px;
+  padding: 4px;
+}
+
+.app-example-list button, .app-switch button {
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.app-example-list button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 10px;
+  font-size: .88rem;
+}
+
+.app-example-list button:hover, .app-switch button:hover { background: var(--background); color: var(--text); }
+.app-example-list button[aria-selected="true"], .app-switch button[aria-pressed="true"] { color: #2449b4; background: var(--accent-soft); }
+.app-example-list svg, .app-case-footer svg, .app-player svg { flex: none; }
+
+.app-case {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 21px 22px 17px;
+}
+.app-case-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, .5fr);
+  align-items: center;
+  gap: 15px 22px;
+  padding-bottom: 16px;
+}
+.app-case-header h2 { font-size: clamp(1.36rem, 3vw, 2rem); letter-spacing: -.045em; }
+.app-case-header p { max-width: 65ch; margin-top: 6px; font-size: .94rem; color: var(--muted); text-wrap: pretty; }
+.app-parameter { display: grid; grid-template-columns: 1fr auto; gap: 5px 8px; align-items: center; }
+.app-parameter label { font-size: .86rem; font-weight: 650; }
+.app-parameter output { color: #2449b4; font-weight: 700; font-variant-numeric: tabular-nums; }
+.app-parameter input { grid-column: 1 / -1; }
+
+.app-theater { overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.app-theater.is-expanded, .app-theater:fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+}
+body:has(.app-theater.is-expanded) { overflow: hidden; }
+.app-theater.is-expanded .app-viewport, .app-theater:fullscreen .app-viewport { flex: 1; height: auto; min-height: 0; }
+
+.app-stage-toolbar, .app-player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+}
+.app-stage-toolbar { justify-content: space-between; border-bottom: 1px solid var(--border); }
+.app-stage-name { color: var(--muted); font-size: .84rem; font-weight: 650; }
+.app-stage-actions, .app-player-buttons, .app-camera { display: flex; align-items: center; gap: 6px; }
+.app-switch { display: flex; gap: 3px; }
+.app-switch button { padding: 6px 9px; font-size: .8rem; }
+.app-guides { display: inline-flex; align-items: center; gap: 4px; font-size: .8rem; color: var(--muted); }
+.app-guides input { accent-color: var(--accent); margin: 0; }
+.app-icon-button { display: inline-grid; place-items: center; width: 34px; min-height: 34px; padding: 0; }
+
+.app-viewport { position: relative; height: clamp(355px, 45vw, 580px); background: #f3f5f8; min-width: 0; }
+.app-viewport > div:has(> canvas) { height: 100%; }
+.app-viewport canvas { display: block; }
+.app-viewport canvas:not(.app-canvas-2d) { cursor: grab; }
+.app-viewport canvas:not(.app-canvas-2d):active { cursor: grabbing; }
+.app-canvas-2d { height: 100%; width: 100%; }
+.app-3d-loading { display: grid; place-items: center; height: 100%; color: var(--muted); padding: 15px; text-align: center; }
+.app-scene-legend {
+  position: absolute;
+  z-index: 1;
+  inset: 11px 10px auto;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  justify-items: center;
+  pointer-events: none;
+}
+.app-scene-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fffffff2;
+  color: var(--text);
+  font-size: .81rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.app-scene-legend i { width: 7px; height: 7px; border-radius: 50%; }
+.app-camera { position: absolute; z-index: 1; right: 10px; bottom: 9px; }
+.app-camera button:first-child { min-height: 34px; }
+.app-scene-status { padding: 5px 11px; font-size: .8rem; color: var(--muted); }
+
+.app-player { border-top: 1px solid var(--border); }
+.app-play {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  padding: 5px 10px;
+  background: var(--accent);
+  color: white;
+  min-height: 34px;
+  white-space: nowrap;
+  font-size: .83rem;
+  font-weight: 650;
+}
+.app-play:hover { background: #2549b7; }
+.app-player select { min-height: 34px; padding: 4px 5px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-size: .8rem; }
+.app-timeline { display: flex; flex: 1; gap: 8px; align-items: center; min-width: 70px; }
+.app-time { color: var(--muted); white-space: nowrap; font-size: .78rem; font-variant-numeric: tabular-nums; }
+
+.app-insights { display: grid; grid-template-columns: minmax(215px, .72fr) minmax(0, 1fr); margin-top: 14px; column-gap: 17px; }
+.app-formula { display: flex; flex-direction: column; justify-content: center; padding: 8px 16px; border: 1px solid var(--border); border-radius: 9px; }
+.app-formula span, .app-formula p, .app-result p { font-size: .81rem; color: var(--muted); }
+.app-formula p b { color: #2449b4; }
+.app-formula strong { font-size: clamp(1.15rem, 3vw, 1.65rem); font-weight: 690; letter-spacing: -.04em; }
+.app-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--border); border-radius: 9px; }
+.app-result { min-width: 0; padding: 9px 12px; }
+.app-result + .app-result { border-left: 1px solid var(--border); }
+.app-result-label { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 5px; }
+.app-result dt { font-size: .85rem; font-weight: 650; }
+.app-result dd { white-space: nowrap; font-size: 1.23rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.app-result.is-blue dd { color: #2449b4; }
+.app-cycle { height: 4px; background: var(--border); border-radius: 3px; overflow: hidden; margin: 6px 0; }
+.app-cycle span { display: block; height: 100%; background: var(--neutral); }
+.app-result.is-blue .app-cycle span { background: var(--accent); }
+.app-proof { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 7px 14px; padding-top: 12px; }
+.app-proof p { flex: 1 1 310px; font-size: .83rem; color: var(--muted); }
+.app-case-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  border-top: 1px solid var(--border);
+  margin-top: 13px;
+  padding-top: 10px;
+}
+.app-case-footer p { color: var(--muted); font-size: .79rem; }
+.app-case-footer a { display: inline-flex; align-items: center; gap: 3px; color: #2449b4; font-size: .79rem; text-underline-offset: 2px; }
+
+@media (max-width: 700px) {
+  .app-case { padding: 14px 12px; }
+  .app-case-header { grid-template-columns: 1fr; }
+  .app-viewport { height: clamp(235px, 72vw, 385px); }
+  .app-insights { grid-template-columns: 1fr; row-gap: 8px; }
+  .app-proof { padding-top: 1px; }
+}
+@media (max-width: 565px) {
+  .page-width.is-aplicaciones { width: calc(100% - 24px); }
+}
+@media (max-width: 480px) {
+  .app-stage-toolbar { flex-wrap: wrap; padding: 6px; gap: 3px 6px; }
+  .app-stage-actions { margin-left: auto; }
+  .app-scene-legend { inset: 7px 3px auto; }
+  .app-scene-legend span { font-size: .71rem; gap: 4px; padding-inline: 5px; }
+  .app-player { display: grid; grid-template-columns: 1fr auto; gap: 6px; padding: 6px; }
+  .app-player select { grid-column: 2; grid-row: 1; }
+  .app-timeline { grid-column: 1 / -1; }
+  .app-camera { right: 6px; bottom: 6px; }
+  .app-camera button:first-child { padding-inline: 6px; }
+  .app-result { padding-inline: 8px; }
+}
